@@ -11,7 +11,7 @@ paliwa:
 discount_type: cents_per_liter
 discount_value: 25
 valid_from: '2026-10-26'
-valid_to: '2026-12-01'
+valid_to: '2026-12-31'
 requires_app: true
 source_url: 'https://moyastacja.pl/super-moya'
 terms_url: 'https://www.moyastacja.pl/Uploads/duza-kawa-duzy-hot-dog-duzy-rabat-na-paliwo-25-gr-na-litr.pdf'
@@ -28,7 +28,7 @@ content:
     content:
       -
         type: text
-        text: 'Dwa kupony tygodniowo, każdy ważny tylko w danym tygodniu (pon.–niedz.). LPG wyłączony. Promocja trwa do 1 grudnia 2026 r.'
+        text: 'Dwa kupony tygodniowo, każdy ważny tylko w danym tygodniu (pon.–niedz.). LPG wyłączony. Promocja obowiązuje od 26 października 2026 r. do odwołania; według zapowiedzi na grudzień trwa co najmniej do końca grudnia.'
   -
     type: paragraph
     content:
