@@ -2,7 +2,7 @@
 id: promo-rabaty-na-paliwo-5-10-15-orlen-vitay
 blueprint: promotion
 title: 'Rabaty na paliwo 5-10-15: kupony 5, 10 i 15 zł za punkty Orlen Vitay'
-published: false
+published: true
 station: station-orlen
 discount_value: null
 paliwa:
