@@ -61,6 +61,7 @@ class CpnInfrastructureTest extends TestCase
         $this->get('/o-nas', ['If-None-Match' => $etag])->assertStatus(304);
 
         $this->assertStringContainsString('s-maxage=600', $this->get('/program-cpn')->headers->get('Cache-Control'));
+        $this->assertStringContainsString('s-maxage=600', $this->get('/promocje/30-gr-l-na-bp-ultimate-98-z-bpme-od-czwartku-do-niedzieli')->headers->get('Cache-Control'));
     }
 
     public function test_cloudflare_purge_without_config_warns_and_succeeds(): void

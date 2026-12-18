@@ -21,3 +21,7 @@ if (document.querySelector('[data-cpn-calculator]')) {
 if (document.querySelector('[data-copy-button]')) {
     import('./modules/copy-button').then((module) => module.default.init());
 }
+
+if (document.querySelector('[data-pylon-price]')) {
+    import('./modules/pylon-price').then((module) => module.default.init());
+}

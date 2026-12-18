@@ -42,6 +42,10 @@ parametry `stations`, `station_slug`, `fuel_type`, `no_app`, `exclude`), `articl
   (`stacja`, `paliwo`, `bez_aplikacji`, `sortuj`), działają bez JS; `modules/promotion-filters.js`
   wysyła formularz przy zmianie. Canonical stron z filtrami wskazuje na URL bez parametrów.
 - Archiwum: strona `/promocje/archiwum` (dziecko `/promocje` w drzewie stron).
+- Pylon na stronie promocji (`{{ cpn:pylon :entry="id" }}`, `App\Cpn\Pylon`, partial `components/promotions/pylon`): cena po rabacie liczona
+  od dzisiejszego limitu CPN, tylko dla `cents_per_liter`/`percent`, niezakończonych, z paliwem pb95/pb98/on; nic nie jest zapisywane we wpisach.
+  Cena LED odlicza od maksymalnej do ceny po rabacie (`modules/pylon-price.js`, `data-pylon-price`/`-from`/`-to`; HTML ma cenę końcową).
+  Cache: `cpn_prices` unieważnia `/promocje/*`, a `PublicResponseHeaders` daje `s-maxage=600` stronom `/promocje/{slug}` (nie archiwum ani feedowi).
 
 ## Program CPN
 
