@@ -64,10 +64,7 @@ class PublicResponseHeaders
             return $response;
         }
 
-        $shortLived = $path === '/program-cpn'
-            || str_starts_with($path, '/program-cpn/')
-            || (str_starts_with($path, '/promocje/') && ! in_array($path, ['/promocje/archiwum', '/promocje/feed.xml'], true));
-        $sharedMaxAge = $shortLived ? 600 : 3600;
+        $sharedMaxAge = $path === '/program-cpn' || str_starts_with($path, '/program-cpn/') ? 600 : 3600;
         $response->headers->set('Cache-Control', "public, max-age=300, s-maxage={$sharedMaxAge}, stale-while-revalidate=86400");
 
         if (str_starts_with($contentType, 'text/html')

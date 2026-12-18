@@ -3,11 +3,9 @@
 namespace App\Tags;
 
 use App\Cpn\CpnData;
-use App\Cpn\Pylon;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Statamic\Facades\Entry;
-use Statamic\Facades\Term;
 use Statamic\Tags\Tags;
 
 class Cpn extends Tags
@@ -50,50 +48,6 @@ class Cpn extends Tags
 
     /** Analiza rynku starsza o tyle dni od ostatniego limitu nie wpływa już na prognozę. */
     public const OUTLOOK_MAX_AGE = 2;
-
-    /** Ceny na „pylonie” stacji po rabacie promocji, liczone od dzisiejszego limitu. */
-    public function pylon()
-    {
-        $entry = Entry::find($this->params->get('entry'));
-        $today = CpnData::current();
-
-        if (! $entry || ! $today) {
-            return $this->parseNoResults();
-        }
-
-        $type = $entry->get('discount_type');
-        $value = $entry->get('discount_value');
-        $fuels = array_values(array_filter((array) $entry->get('paliwa'), 'is_string'));
-        $result = Pylon::calculate($fuels, is_string($type) ? $type : null, $value, $today);
-
-        if ($result['rows'] === []) {
-            return $this->parseNoResults();
-        }
-
-        $percent = $type === 'percent';
-        $amount = rtrim(rtrim(number_format((float) $value, 2, ',', ''), '0'), ',');
-        $pages = collect(CpnData::FUEL_PAGES)->mapWithKeys(fn ($page, $slug) => [$page['key'] => [...$page, 'slug' => $slug]]);
-
-        return [
-            'limit_date' => $today['date'],
-            'limit_date_label' => Carbon::parse($today['date'])->format('j.m.Y'),
-            'discount_label' => '−'.$amount.($percent ? '%' : ' gr/l'),
-            'pylon_rows' => collect($result['rows'])->map(fn ($row) => [
-                'fuel_key' => $row['fuel'],
-                'fuel_label' => $pages[$row['fuel']]['label'],
-                'fuel_short' => $pages[$row['fuel']]['short'],
-                'max_price' => $this->money($row['max']),
-                'price' => $this->money($row['price']),
-                'max_value' => number_format($row['max'], 2, '.', ''),
-                'price_value' => number_format($row['price'], 2, '.', ''),
-                'saving' => $amount.($percent ? '%' : ' gr'),
-                'fuel_url' => '/program-cpn/'.$pages[$row['fuel']]['slug'],
-            ])->all(),
-            'uncovered_fuels' => collect($result['uncovered'])
-                ->map(fn ($slug) => Term::find('paliwa::'.$slug)?->get('title') ?? $slug)
-                ->implode(', '),
-        ];
-    }
 
     /**
      * Prognoza kolejnej ceny maksymalnej z ostatniej ceny hurtowej Orlenu:
